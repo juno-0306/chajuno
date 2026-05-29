@@ -1,0 +1,88 @@
+@model MicroLearnEnglishLMS.ViewModels.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="page-header">
+    <h1 class="h2 mb-1"><i class="bi bi-speedometer2 text-primary me-2"></i>Admin Dashboard</h1>
+    <p class="text-muted mb-0">Performance summary and student quiz scores.</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-label">Students</div>
+                <div class="stat-value text-primary">@Model.TotalStudents</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-label">Lessons</div>
+                <div class="stat-value text-success">@Model.TotalLessons</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-label">Quiz Attempts</div>
+                <div class="stat-value text-info">@Model.TotalQuizAttempts</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-label">Avg Score / Pass Rate</div>
+                <div class="stat-value text-warning">@Model.OverallAverageScore%</div>
+                <small class="text-muted">Pass rate (≥50%): @Model.PassRate%</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card table-dashboard">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">All Student Scores</h5>
+        <span class="badge bg-secondary">@Model.StudentScores.Count records</span>
+    </div>
+    <div class="card-body p-0">
+        @if (!Model.StudentScores.Any())
+        {
+            <p class="text-muted p-4 mb-0">No quiz results yet.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Student</th>
+                            <th>Lesson</th>
+                            <th>Level</th>
+                            <th class="text-end">Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in Model.StudentScores)
+                        {
+                            <tr>
+                                <td>@row.StudentName</td>
+                                <td>@row.LessonTitle</td>
+                                <td><span class="badge bg-secondary">@row.DifficultyLevel</span></td>
+                                <td class="text-end">
+                                    <span class="badge @(row.Score >= 80 ? "bg-success" : row.Score >= 50 ? "bg-warning text-dark" : "bg-danger")">
+                                        @row.Score%
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

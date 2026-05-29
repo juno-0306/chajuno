@@ -1,0 +1,13 @@
+@model MicroLearnEnglishLMS.Models.Question
+@{
+    ViewData["Title"] = "Delete Question";
+}
+
+<h1>Delete Question</h1>
+<h3 class="text-danger">Are you sure?</h3>
+<p>@Model.QuestionText</p>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" asp-route-quizId="@Model.QuizId" class="btn btn-secondary">Cancel</a>
+</form>

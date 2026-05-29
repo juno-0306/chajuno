@@ -1,0 +1,71 @@
+@model MicroLearnEnglishLMS.ViewModels.StudentDashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-header">
+    <h1 class="h2 mb-1"><i class="bi bi-speedometer2 text-primary me-2"></i>Student Dashboard</h1>
+    <p class="text-muted mb-0">Track your learning progress and quiz performance.</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-label">Average Score</div>
+                <div class="stat-value text-primary">@Model.AverageScore%</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-label">Completed Lessons</div>
+                <div class="stat-value text-success">@Model.CompletedLessonsCount / @Model.TotalLessons</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-label">Progress</div>
+                <div class="stat-value text-info">@Model.ProgressPercentage%</div>
+                <div class="progress progress-lg mt-2">
+                    <div class="progress-bar bg-info" style="width: @Model.ProgressPercentage%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-label">Recommended Level</div>
+                <div class="mt-2">
+                    <span class="badge fs-6 bg-primary">@Model.RecommendedDifficulty</span>
+                </div>
+                @if (Model.LatestScore.HasValue)
+                {
+                    <small class="text-muted d-block mt-2">Last score: @Model.LatestScore%</small>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card lesson-card mb-4">
+    <div class="card-header bg-white">
+        <h5 class="mb-0">Adaptive Learning</h5>
+    </div>
+    <div class="card-body">
+        <p class="mb-0 text-muted small">
+            Score &lt; 50% → Easy · 50–80% → Medium · &gt; 80% → Hard
+        </p>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="h5 mb-0">Recent Lessons</h3>
+    <a asp-action="Lessons" class="btn btn-sm btn-outline-primary">View All Lessons</a>
+</div>
+
+<partial name="_LessonGrid" model="Model" />

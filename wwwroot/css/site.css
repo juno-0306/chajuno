@@ -1,0 +1,121 @@
+html {
+  font-size: 15px;
+  height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  background-color: #f4f6f9;
+  color: #212529;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Override scoped bundle footer rule that caused overlap */
+body .footer {
+  position: static !important;
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+main.main-content {
+  flex: 1 0 auto;
+  padding-bottom: 3rem;
+}
+
+.page-bottom-actions {
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+}
+
+.navbar-brand {
+  letter-spacing: 0.02em;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.stat-card {
+  border: none;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+}
+
+.stat-card .stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat-card .stat-label {
+  color: #6c757d;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.progress-lg {
+  height: 1.25rem;
+  border-radius: 0.5rem;
+}
+
+.lesson-card {
+  border: none;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.06);
+}
+
+.lesson-card.completed {
+  border-left: 4px solid #198754 !important;
+}
+
+.lesson-card.recommended {
+  border-left: 4px solid #0d6efd !important;
+}
+
+.table-dashboard {
+  background: #fff;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.06);
+}
+
+.form-card {
+  background: #fff;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.06);
+}
+
+.field-validation-error,
+.validation-summary-errors {
+  font-size: 0.875rem;
+}
+
+.validation-summary-errors ul {
+  margin-bottom: 0;
+  padding-left: 1.25rem;
+}
+
+.btn:focus,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}

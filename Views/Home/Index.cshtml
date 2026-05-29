@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center">
+    <h1 class="display-4">MicroLearn English LMS</h1>
+    @if (Context.Session.IsLoggedIn())
+    {
+        <p class="lead">Welcome, @Context.Session.GetUsername()! (@Context.Session.GetRole())</p>
+        @if (Context.Session.IsAdmin())
+        {
+            <p>Use the navigation menu to manage Users, Lessons, and Quizzes.</p>
+        }
+        else
+        {
+            <p><a asp-controller="Dashboard" asp-action="Index" class="btn btn-primary">Go to Dashboard</a></p>
+        }
+    }
+    else
+    {
+        <p class="lead">Please <a asp-controller="Account" asp-action="Login">login</a> or <a asp-controller="Account" asp-action="Register">register</a> to get started.</p>
+    }
+</div>

@@ -1,0 +1,45 @@
+@model MicroLearnEnglishLMS.Models.Lesson
+@{
+    ViewData["Title"] = Model.Title;
+    var hasQuiz = (bool)(ViewBag.HasQuiz ?? false);
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item"><a asp-action="Lessons">Lessons</a></li>
+        <li class="breadcrumb-item active">@Model.Title</li>
+    </ol>
+</nav>
+
+@if (TempData["QuizScore"] != null)
+{
+    <div class="alert alert-primary alert-dismissible fade show">
+        Score: @TempData["QuizScore"]% (@TempData["QuizCorrect"]/@TempData["QuizTotal"] correct)
+        · Recommended: @TempData["RecommendedDifficulty"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card lesson-card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h2 class="h4 mb-0">@Model.Title</h2>
+        <span class="badge bg-secondary fs-6">@Model.DifficultyLevel</span>
+    </div>
+    <div class="card-body">
+        <p class="lead mb-0">@Model.Content</p>
+    </div>
+    <div class="card-footer bg-white">
+        @if (hasQuiz)
+        {
+            <a asp-controller="StudentQuiz" asp-action="Take" asp-route-lessonId="@Model.Id" class="btn btn-primary">
+                <i class="bi bi-patch-question me-1"></i>Take Quiz
+            </a>
+        }
+        else
+        {
+            <span class="text-muted">Quiz not available for this lesson.</span>
+        }
+        <a asp-action="Lessons" class="btn btn-outline-secondary">Back to Lessons</a>
+    </div>
+</div>

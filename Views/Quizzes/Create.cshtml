@@ -1,0 +1,30 @@
+@model MicroLearnEnglishLMS.Models.Quiz
+@{
+    ViewData["Title"] = "Create Quiz";
+}
+
+<h1>Create Quiz</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="All" class="alert alert-danger validation-summary-errors" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="LessonId" class="form-label">Lesson</label>
+                <select asp-for="LessonId" class="form-select" asp-items="ViewBag.LessonId">
+                    <option value="">-- Select Lesson --</option>
+                </select>
+                <span asp-validation-for="LessonId" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Create</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

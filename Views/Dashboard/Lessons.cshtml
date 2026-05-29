@@ -1,0 +1,11 @@
+@model MicroLearnEnglishLMS.ViewModels.StudentDashboardViewModel
+@{
+    ViewData["Title"] = "Lessons";
+}
+
+<div class="page-header">
+    <h1 class="h2 mb-1"><i class="bi bi-journal-text text-primary me-2"></i>Lessons</h1>
+    <p class="text-muted mb-0">@Model.CompletedLessonsCount of @Model.TotalLessons completed (@Model.ProgressPercentage% progress)</p>
+</div>
+
+<partial name="_LessonGrid" model="Model" />

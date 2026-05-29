@@ -1,0 +1,75 @@
+@model MicroLearnEnglishLMS.ViewModels.QuizTakeViewModel
+@{
+    ViewData["Title"] = "Quiz - " + Model.LessonTitle;
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item"><a asp-controller="StudentQuiz" asp-action="Index">Quiz</a></li>
+        <li class="breadcrumb-item active">@Model.LessonTitle</li>
+    </ol>
+</nav>
+
+<div class="page-header">
+    <h1 class="h2 mb-1">Quiz: @Model.LessonTitle</h1>
+    <p class="text-muted mb-0">Answer all questions before submitting.</p>
+</div>
+
+<form asp-controller="StudentQuiz" asp-action="Submit" method="post" class="needs-validation" novalidate>
+    <input type="hidden" name="lessonId" value="@Model.LessonId" />
+    <input type="hidden" name="quizId" value="@Model.QuizId" />
+    @Html.AntiForgeryToken()
+
+    @{ var n = 1; }
+    @foreach (var q in Model.Questions)
+    {
+        <div class="card lesson-card mb-3">
+            <div class="card-header bg-white">
+                <strong>Question @n</strong>
+            </div>
+            <div class="card-body">
+                <p class="fw-medium">@q.QuestionText</p>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="answer_@q.QuestionId" id="q@(q.QuestionId)_a" value="A" required />
+                    <label class="form-check-label" for="q@(q.QuestionId)_a">A. @q.OptionA</label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="answer_@q.QuestionId" id="q@(q.QuestionId)_b" value="B" required />
+                    <label class="form-check-label" for="q@(q.QuestionId)_b">B. @q.OptionB</label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="answer_@q.QuestionId" id="q@(q.QuestionId)_c" value="C" required />
+                    <label class="form-check-label" for="q@(q.QuestionId)_c">C. @q.OptionC</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="answer_@q.QuestionId" id="q@(q.QuestionId)_d" value="D" required />
+                    <label class="form-check-label" for="q@(q.QuestionId)_d">D. @q.OptionD</label>
+                </div>
+            </div>
+        </div>
+        n++;
+    }
+
+    <div class="page-bottom-actions d-flex flex-wrap gap-2">
+        <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-send me-1"></i>Submit Quiz</button>
+        <a asp-controller="Dashboard" asp-action="Lesson" asp-route-id="@Model.LessonId" class="btn btn-outline-secondary btn-lg">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        (function () {
+            'use strict';
+            document.querySelectorAll('form.needs-validation').forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                });
+            });
+        })();
+    </script>
+}

@@ -1,0 +1,13 @@
+﻿/* Scoped layout styles — footer must not use absolute positioning (overlaps content). */
+
+a.navbar-brand {
+  white-space: normal;
+  word-break: normal;
+}
+
+.footer {
+  position: static;
+  width: 100%;
+  line-height: inherit;
+  white-space: normal;
+}
